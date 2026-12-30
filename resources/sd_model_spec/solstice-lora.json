@@ -1,0 +1,9 @@
+{
+    "modelspec.sai_model_spec": "1.0.0",
+    "modelspec.architecture": "solstice-d62-1224/lora",
+    "modelspec.implementation": "https://huggingface.co/ThalisAI/solstice-62m-pixel-art",
+    "modelspec.title": "Solstice 62M LoRA",
+    "modelspec.license": "apache-2.0",
+    "modelspec.resolution": "32x32",
+    "modelspec.prediction_type": "x0"
+}

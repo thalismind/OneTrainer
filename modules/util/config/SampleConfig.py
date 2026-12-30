@@ -168,6 +168,13 @@ def _get_model_defaults(model_type) -> dict:
             "diffusion_steps": 25,
             "cfg_scale": 3.0,
         })
+    elif model_type.is_solstice():
+        defaults.update({
+            "width": 32,
+            "height": 32,
+            "diffusion_steps": 30,
+            "cfg_scale": 4.0,
+        })
 
     return defaults
 

@@ -1,0 +1,28 @@
+{
+    "base_model_name": "ThalisAI/solstice-62m-pixel-art",
+    "batch_size": 16,
+    "learning_rate": 1e-4,
+    "learning_rate_warmup_steps": 100,
+    "model_type": "SOLSTICE",
+    "output_model_format": "ORIGINAL_LORA",
+    "resolution": "32",
+    "sample_image_format": "PNG",
+    "aspect_ratio_bucketing": false,
+    "transformer": {
+        "train": true,
+        "weight_dtype": "FLOAT_32"
+    },
+    "text_encoder": {
+        "train": false,
+        "dropout_probability": 0.1,
+        "weight_dtype": "BFLOAT_16"
+    },
+    "training_method": "LORA",
+    "lora_rank": 16,
+    "lora_alpha": 16.0,
+    "train_dtype": "BFLOAT_16",
+    "output_dtype": "FLOAT_32",
+    "layer_filter": "self_attn,cross_attn,.mlp.",
+    "layer_filter_preset": "attn-mlp",
+    "timestep_distribution": "LOGIT_NORMAL"
+}

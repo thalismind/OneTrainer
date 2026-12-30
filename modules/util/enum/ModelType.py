@@ -49,6 +49,8 @@ class ModelType(Enum):
 
     IDEOGRAM_4 = 'IDEOGRAM_4'
 
+    SOLSTICE = 'SOLSTICE'
+
     def __str__(self):
         return self.value
 
@@ -129,6 +131,9 @@ class ModelType(Enum):
     def is_ideogram(self):
         return self == ModelType.IDEOGRAM_4
 
+    def is_solstice(self):
+        return self == ModelType.SOLSTICE
+
     def supports_negative_prompt(self) -> bool:
         # asymmetric dual-network CFG models drive the negative branch from a frozen unconditional network (or an
         # empty prompt), not a user-supplied negative prompt
@@ -186,7 +191,8 @@ class ModelType(Enum):
             or self.is_hi_dream() \
             or self.is_z_image() \
             or self.is_ernie() \
-            or self.is_ideogram()
+            or self.is_ideogram() \
+            or self.is_solstice()
 
     def is_video_model(self) -> bool:
         return self.is_hunyuan_video() #incase we add more video models in the future
@@ -213,6 +219,8 @@ class ModelType(Enum):
         if self.is_qwen() or self.is_z_image() or self.is_flux_2() or self.is_ernie() \
                 or self.is_anima() or self.is_krea2() or self.is_ideogram():
             return (TrainingMethod.FINE_TUNE, TrainingMethod.LORA)
+        if self.is_solstice():
+            return (TrainingMethod.LORA,)
         raise ValueError(f"No supported training methods defined for model type {self}")
 
     def denoising_model_part(self) -> str:
@@ -227,6 +235,8 @@ class ModelType(Enum):
         return _TRAINABLE_PARTS[self]
 
     def supported_lora_formats(self) -> list[ModelFormat]:
+        if self.is_solstice():
+            return [ModelFormat.ORIGINAL_LORA]
         formats = [
             ModelFormat.DIFFUSERS_LORA,
             ModelFormat.KOHYA_LORA,
@@ -321,6 +331,7 @@ _MODEL_PARTS: dict[ModelType, tuple[str, ...]] = {
     ModelType.Z_IMAGE: ("transformer", "text_encoder", "vae"),
     ModelType.ERNIE: ("transformer", "text_encoder", "vae"),
     ModelType.IDEOGRAM_4: ("transformer", "text_encoder", "unconditional_transformer", "vae"),
+    ModelType.SOLSTICE: ("transformer", "text_encoder"),  # pixel space, no vae
 }
 
 # subset of _MODEL_PARTS the architecture allows a run to train, for both LoRA and fine-tuning -- the parts each setup
@@ -356,6 +367,7 @@ _TRAINABLE_PARTS: dict[ModelType, tuple[str, ...]] = {
     ModelType.Z_IMAGE: ("transformer",),
     ModelType.ERNIE: ("transformer",),
     ModelType.IDEOGRAM_4: ("transformer",),
+    ModelType.SOLSTICE: ("transformer",),
 }
 
 
